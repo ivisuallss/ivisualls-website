@@ -1,4 +1,5 @@
 import type { Service, Package } from '../types'
+import { publicAssetUrl } from '../lib/assets'
 import { formatInr, INR_SYMBOL } from '../lib/format'
 
 export const BUSINESS = {
@@ -109,7 +110,7 @@ We focus on capturing genuine moments, choosing creative perspectives and turnin
   },
 } as const
 
-const IMG = (file: string) => `/images/services/${file}`
+const IMG = (file: string) => publicAssetUrl(`images/services/${file}`)
 
 export const SERVICES: Service[] = [
   {

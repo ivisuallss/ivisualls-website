@@ -15,6 +15,8 @@ import { BookSchedulePage } from './pages/booking/BookSchedulePage'
 import { BookSentPage } from './pages/booking/BookSentPage'
 import { BookWhatsAppPage } from './pages/booking/BookWhatsAppPage'
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 const router = createBrowserRouter([
   {
     element: <MainLayout />,
@@ -34,7 +36,7 @@ const router = createBrowserRouter([
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },
-])
+], { basename: routerBasename })
 
 export default function App() {
   return (
