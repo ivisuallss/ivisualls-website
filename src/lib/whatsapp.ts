@@ -1,16 +1,16 @@
 import { BUSINESS } from '../config/business'
-import { formatBookingDate, displayOptional } from './format'
+import { displayOptional, formatBookingDate, formatInr } from './format'
 import type { BookingDraft } from '../types'
 
 export function buildWhatsAppMessage(draft: BookingDraft): string {
   const price =
     draft.packagePrice > 0
-      ? `₹${draft.packagePrice.toLocaleString('en-IN')}`
+      ? formatInr(draft.packagePrice)
       : displayOptional(draft.packagePriceLabel)
 
-  return `*NEW BOOKING ENQUIRY — i.visuallss*
+  return `*NEW BOOKING ENQUIRY - i.visuallss*
 
-━━━━━━━━━━━━━━━━━━
+------------------------------
 *CUSTOMER DETAILS*
 
 Name: ${draft.fullName}
@@ -18,7 +18,7 @@ Phone: ${draft.mobile}
 WhatsApp: ${draft.whatsapp}
 Email: ${displayOptional(draft.email)}
 
-━━━━━━━━━━━━━━━━━━
+------------------------------
 *SHOOT DETAILS*
 
 Service: ${draft.serviceTitle}
@@ -29,7 +29,7 @@ Event Date: ${formatBookingDate(draft.eventDate)}
 Preferred Time: ${draft.eventTime}
 Event Location: ${draft.location}
 
-━━━━━━━━━━━━━━━━━━
+------------------------------
 *ADDITIONAL REQUIREMENTS*
 
 ${displayOptional(draft.additionalRequirements)}
@@ -37,14 +37,14 @@ ${displayOptional(draft.additionalRequirements)}
 Instagram Username: ${displayOptional(draft.instagram)}
 Reference Video: ${displayOptional(draft.referenceLink)}
 
-━━━━━━━━━━━━━━━━━━
+------------------------------
 *BOOKING SUMMARY*
 
 Estimated Package Price: ${price}
 Booking Status: Booking Enquiry
 Location: ${BUSINESS.location.display}
 
-━━━━━━━━━━━━━━━━━━
+------------------------------
 
 I would like to book this service with i.visuallss.
 Please confirm the availability and next steps.

@@ -1,4 +1,5 @@
-﻿import type { Service, Package } from '../types'
+import type { Service, Package } from '../types'
+import { formatInr, INR_SYMBOL } from '../lib/format'
 
 export const BUSINESS = {
   brand: 'i.visuallss',
@@ -38,7 +39,7 @@ export const BUSINESS = {
       '6:00 PM',
     ],
     currency: 'INR',
-    currencySymbol: 'â‚¹',
+    currencySymbol: INR_SYMBOL,
     priceDisclaimer:
       'Prices shown are starting prices. Final availability and deliverables are confirmed on WhatsApp.',
     customPackageNote:
@@ -55,9 +56,9 @@ export const BUSINESS = {
   },
   about: {
     intro:
-      'We are a creative videography brand specializing in instant reels, iPhone videography, and event coverage in Hyderabad. Our goal is to turn your moments into memories â€” beautifully and effortlessly.',
+      'We are a creative videography brand specializing in instant reels, iPhone videography, and event coverage in Hyderabad. Our goal is to turn your moments into memories — beautifully and effortlessly.',
     whyChoose:
-      'Premium quality, creative storytelling, and dependable delivery â€” tailored to your moment.',
+      'Premium quality, creative storytelling, and dependable delivery — tailored to your moment.',
     vision: {
       heading: 'Every Moment Deserves to Be Remembered.',
       body: `Our vision is to make creative videography simple, accessible and memorable for everyone.
@@ -108,7 +109,7 @@ We focus on capturing genuine moments, choosing creative perspectives and turnin
   },
 } as const
 
-const IMG = (file: string) => `${import.meta.env.BASE_URL}images/services/${file}`
+const IMG = (file: string) => `/images/services/${file}`
 
 export const SERVICES: Service[] = [
   {
@@ -270,7 +271,7 @@ function pkg(
     serviceId,
     name,
     priceInr,
-    priceLabel: `â‚¹${priceInr.toLocaleString('en-IN')}`,
+    priceLabel: formatInr(priceInr),
     duration,
     videoCount,
     deliverables,
@@ -404,7 +405,7 @@ export const PACKAGES: Package[] = [
     9999,
     'Up to 4 hours',
     'Highlight reel',
-    'Starting price â€” details confirmed on WhatsApp',
+    'Starting price — details confirmed on WhatsApp',
     [
       'Up to 4 hours',
       'Important event moments',
@@ -451,7 +452,7 @@ export const PACKAGES: Package[] = [
     'Personal Mini Shoot',
     1999,
     'Up to 60 minutes',
-    '1â€“2 clips',
+    '1–2 clips',
     'Short personal cinematic clips',
     ['Cinematic clips', 'Basic editing'],
   ),
@@ -506,4 +507,3 @@ export const PACKAGES: Package[] = [
     ['Multiple clips', 'Premium editing', 'Brand-focused delivery'],
   ),
 ]
-

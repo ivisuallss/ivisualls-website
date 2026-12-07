@@ -1,5 +1,18 @@
 import { format, parseISO, startOfDay } from 'date-fns'
 
+/** Indian Rupee sign (U+20B9), ASCII-safe for source files saved as UTF-8. */
+export const INR_SYMBOL = '\u20B9'
+
+const inrCurrencyFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+})
+
+export function formatInr(amount: number): string {
+  return inrCurrencyFormatter.format(amount)
+}
+
 export function formatBookingDate(dateStr: string): string {
   if (!dateStr) return ''
   try {
